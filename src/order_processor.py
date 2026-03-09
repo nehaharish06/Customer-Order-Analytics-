@@ -11,6 +11,13 @@ def process_orders(customers, orders):
         (orders['order_date'].dt.year == 2024)
     ]
 
+    #Unknown customer IDs logged
+    valid_customer_ids = set(customers["customer_id"])
+
+    for cid in orders["customer_id"]:
+        if cid not in valid_customer_ids:
+            logging.warning(f"Unknown customer_id found in orders: {cid}")
+
     # Remove invalid rows
     orders = orders.dropna(subset=['order_date'])
 

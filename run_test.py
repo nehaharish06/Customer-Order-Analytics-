@@ -1,5 +1,6 @@
 import unittest
-
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
 loader = unittest.TestLoader()
 suite = loader.discover("tests")
 

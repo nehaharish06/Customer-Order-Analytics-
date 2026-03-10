@@ -5,7 +5,8 @@ from loyalty_engine import apply_classification
 from reporter import generate_reports
 import time
 import os
-
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 os.makedirs("logs", exist_ok=True)
 

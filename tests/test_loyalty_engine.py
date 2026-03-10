@@ -1,6 +1,7 @@
 import unittest
 from src.loyalty_engine import classify_loyalty
-
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 class TestLoyaltyEngine(unittest.TestCase):
 

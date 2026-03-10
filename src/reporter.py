@@ -15,7 +15,7 @@ def generate_reports(df):
     ]
 
     df[report_cols].to_csv("customer_loyalty_report.csv", index=False)
-
+    df = df.sort_values(by="total_spent", ascending=False)
     summary = {
         "total_customers": len(df),
         "active_customers": int((df['customer_activity_status'] == "ACTIVE_CUSTOMER").sum()),
@@ -24,9 +24,11 @@ def generate_reports(df):
         "gold_customers": int((df['loyalty_segment'] == "GOLD").sum()),
         "silver_customers": int((df['loyalty_segment'] == "SILVER").sum()),
         "bronze_customers": int((df['loyalty_segment'] == "BRONZE").sum()),
-        "total_revenue": float(df['total_spent'].sum())
+        "total_revenue": float(df['total_spent'].sum()),
+        "top_customer": df.iloc[0]["customer_name"],
+        "top_customer_revenue": float(df.iloc[0]["total_spent"])
     }
-
+    
     with open("analytics_summary.json", "w") as f:
         json.dump(summary, f, indent=4)
 
